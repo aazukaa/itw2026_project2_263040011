@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak | Rumah Cipaku Paseh</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo">Rumah Cipaku</a>
+
+      <input type="checkbox" id="menu-toggle">
+      <input type="checkbox" id="theme-toggle">
+
+      <div class="nav-controls">
+        <label for="theme-toggle" class="theme-btn">☀ / 🌙</label>
+        <label for="menu-toggle" class="menu-icon">☰</label>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="spesifikasi.html">Spesifikasi</a></li>
+        <li><a href="potensi.html">Potensi & Lokasi</a></li>
+        <li><a href="galeri.html">Galeri</a></li>
+        <li><a href="kontak.html" class="active">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Serius Berminat? Jadwalkan Survei!</h1>
+    <p>Kesempatan tidak datang dua kali. Hubungi kami sekarang untuk melihat langsung rumah luas di Sindangsari, Cipaku, Paseh ini.</p>
+
+    <form action="#" method="POST">
+      <label for="nama">Nama Lengkap</label>
+      <input type="text" id="nama" name="nama" placeholder="Nama Anda" required>
+
+      <label for="wa">Nomor WhatsApp</label>
+      <input type="tel" id="wa" name="wa" placeholder="Contoh: 0812xxxxxxxx" required>
+
+      <label for="tanggal">Rencana Tanggal Survei</label>
+      <input type="date" id="tanggal" name="tanggal" required>
+
+      <label for="pesan">Pesan / Pertanyaan</label>
+      <textarea id="pesan" name="pesan" rows="4" placeholder="Tulis jam kunjungan atau pertanyaan Anda..." required></textarea>
+
+      <button type="submit" class="btn">Kirim Jadwal Survei</button>
+    </form>
+  </main>
+
+  <footer>© 2026 Rumah Cipaku – Sindangsari, Paseh, Kab. Bandung</footer>
+</body>
+</html>

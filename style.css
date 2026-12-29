@@ -5,7 +5,9 @@
     font-family: system-ui, sans-serif;
 }
 
-
+html{
+    scrollbar-width: none;
+}
 :root{
     --bg:#fdf8f4;
     --surface:#ffffff;
@@ -51,6 +53,7 @@ header{
     position: sticky;
     top: 0;
     transition: background 0.3s;
+    z-index: 10;
 }
 
 nav{
@@ -175,3 +178,349 @@ footer{
     font-size: 0.9rem;
     font-weight: bold;
 }
+
+.badge{
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.price-box{
+    background: var(--surface);
+    border-left: 4px solid var(--primary);
+    padding: 16px 20px;
+    border: 6px;
+    margin: 20px 0;
+}
+
+.price-old{
+    text-decoration: line-through;
+    opacity: 0.7;
+    font-size: 0.95rem;
+}
+
+.price-now{
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 4px;
+}
+
+.list-clean{
+    padding-left: 20px;
+    margin-bottom: 16px;
+}
+
+.list-clean li{
+    margin-bottom: 6px;
+}
+
+.table-wrap{
+    overflow-x: auto;
+    margin: 16px 0 24px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+table{
+    width: 100%;
+    min-width: 450px;
+    border-collapse: collapse;
+    background-color: var(--surface);
+}
+
+th{
+    background:var(--primary);
+    color: #fff;
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 600;
+}
+
+th:first-child{
+    border-right: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+td{
+    padding: 14px 16px;
+    border-bottom: solid 1px var(--border);
+    text-align: left;
+    vertical-align: top;
+}
+
+td:first-child{
+    width: 35%;
+    border-right: 1px solid var(--border);
+}
+
+tbody tr:last-child td{
+    border-bottom: none;
+}
+
+tbody tr{
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover{
+    background: var(--hover-row);
+}
+
+tbody tr:last-child{
+    background:var(--hover-row);
+    border-top: 1px solid var(--primary);
+}
+
+tbody tr:last-child td{
+    font-weight: 600;
+}
+
+.table-wrap + .card {
+    border-left: 4px solid var(--primary);
+}
+
+
+
+/* galeri */
+
+.gallery-link{
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: zoom-in;
+}
+
+.gallery-img{
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    transition: transform 0.3s ease;
+}
+
+.card:hover .gallery-img{
+    transform: scale(1.03);
+}
+
+/* kontak */
+
+form{
+    background: var(--surface);
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    max-width: 500px;
+}
+
+label{
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background:var(--bg);
+    color: var(--text);
+}
+
+input:focus, textarea:focus{
+    outline: none;
+    border-color: var(--primary);
+}
+    
+
+
+/* lightbox */
+
+.lightbox{
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.lightbox-bg{
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0, 0.45);
+    backdrop-filter: blur(3px);
+    cursor: zoom-out;
+}
+
+.lightbox:target{
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.lightbox-content{
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+    transform: scale(0.92);
+    transition: transform 0.25s ease;
+}
+
+.lightbox:target .lightbox-content{
+    transform: scale(1);
+}
+
+.lightbox-content img{
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-close{
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 3;
+    width: 42px;
+    height: 42px;
+    line-height: 40px;
+    text-align: center;
+    background-color: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.8rem;
+    border-radius: 50%;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.lightbox-close:hover{
+    background: var(--accent);
+    transform: scale(1.1);
+}
+
+.lightbox-content p{
+    color: #fff;
+    margin-top: 12px;
+    margin-bottom: 0;
+    font-weight: 600;
+    padding: 6px 14px;
+    background: rgba(0,0,0,0.65);
+    border-radius: 5px;
+}
+
+@media (max-width:900px){
+    main{
+        padding: 28px 18px;
+    }
+    h1{
+        font-size: 1.75rem;
+    }
+    .grid{
+        grid-template-columns: repeat(2, 1fr);
+        margin-top: 32px;
+    }
+
+    .lightbox-content{
+        max-width: 92%;
+    }
+}
+
+    @media(max-width:680px){
+        .menu-icon{
+            display: block;
+        }
+
+        .nav-links{
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            order: 3;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+        }
+
+        #menu-toggle:checked ~ .nav-links{
+            display: flex;
+        }
+
+        .nav-links a{
+            display: block;
+            text-align: center;
+            padding: 10px;
+        }
+
+        main{
+            padding: 24px 16px;
+        }
+
+        h1{
+            font-size: 1.5rem;
+            line-height: 1.3;
+        }
+
+        h2{
+            font-size: 1.25rem;
+        }
+
+    .price-now{
+        font-size: 1.35rem;
+    }
+
+    .btn{
+        width: 100%;
+        text-align: center;
+        padding: 12px 16px;
+    }
+
+    table{
+        min-width: 100%;
+    }
+
+    th, td{
+        padding: 10px 12px;
+        font-size: 0.92rem;
+    }
+
+    td:first-child{
+        width: 40%;
+    }
+
+    form{
+        max-width: 100%;
+        padding: 18px;
+    }
+
+    .lightbox{
+        padding: 14px;
+    }
+
+    .lightbox-content img{
+        max-height: 70vh;
+    }
+
+    .lightbox-close{
+        top: 14px;
+        right: 14px;
+        width: 38px;
+        line-height: 36px;
+        font-size: 1.5rem;
+    }
+
+    }
